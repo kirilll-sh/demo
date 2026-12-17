@@ -1,0 +1,23 @@
+
+[hidden]{display:none!important}
+#availability{padding:32px 16px}
+.hero__title{max-width:13ch; text-wrap:balance;font-size:clamp(2rem,4.6vw,4.5rem)}
+.hero__media img{object-fit:contain;background:#191b20}
+.hero__lead,.projects-section__subtitle,.quiz-section__subtitle,.quiz-box__option-note,.facts-strip__desc{color:#babbb9}
+.project-card__footer{flex-direction:column;align-items:flex-start;gap:14px}
+.project-card__media img[src*="study-"],.quiz-box__option img[src*="plan-"]{object-fit:contain;background:#171a1e}
+.project-card__days{font-size:.76rem;letter-spacing:.04em}
+.project-card__price{font-size:clamp(1rem,1.55vw,1.25rem)}
+@media(max-width:640px){
+.site-header{padding:14px 0}
+.site-header__inner{display:grid;grid-template-columns:1fr auto;gap:4px 8px}
+.site-header__contacts{display:contents}
+.site-header__contacts a{grid-column:1;grid-row:2;font-size:.86rem;white-space:nowrap}
+.site-header__callback{grid-column:2;grid-row:1/3;padding:10px 12px}
+.site-header__brand{font-size:1rem;white-space:nowrap}
+.hero__content{padding:32px 20px}
+.hero__lead{font-size:1rem;margin-bottom:24px}
+.hero__actions .btn{width:100%;justify-content:center}
+.hero__media{height:250px;min-height:0}
+.quiz-section{padding-bottom:128px}
+}

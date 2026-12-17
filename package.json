@@ -1,0 +1,13 @@
+{
+  "name": "monolit-kitchen",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Коммерческий лендинг с онлайн-конфигуратором кухонь, динамическим SVG-чертежом и мини-CRM",
+  "scripts": {
+    "build:css": "sass assets/scss/main.scss:assets/css/main.css assets/scss/admin.scss:assets/css/admin.css --style=compressed --no-source-map",
+    "watch:css": "sass --watch assets/scss/main.scss:assets/css/main.css assets/scss/admin.scss:assets/css/admin.css"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

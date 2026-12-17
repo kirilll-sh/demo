@@ -1,0 +1,11 @@
+.git
+.github
+.idea
+.osp
+.vscode
+node_modules
+vendor
+tests
+docker-compose.yml
+README.md
+api/config.php

@@ -1,0 +1,27 @@
+# Локальная конфигурация и секреты
+api/config.php
+.env
+.env.*
+!.env.example
+
+# Локальное окружение Open Server Panel
+.osp/
+
+# Внутренние заметки, презентации и архивы
+PORTFOLIO_AUDIT.md
+CODE_CHEATSHEET.md
+*.pptx
+*.zip
+
+# Зависимости и временные файлы
+node_modules/
+vendor/
+.phpunit.result.cache
+*.log
+*.tmp
+
+# Системные и IDE файлы
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

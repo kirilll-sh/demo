@@ -1,0 +1,108 @@
+@use 'variables' as *;
+
+.site-footer {
+  background-color: $bg-canvas;
+  color: $text-secondary;
+  font-size: 0.9375rem;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    border-left: 1px solid $border-structural;
+    border-right: 1px solid $border-structural;
+    border-bottom: 1px solid $border-structural;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__col {
+    padding: 40px 32px;
+    border-right: 1px solid $border-structural;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    &:last-child {
+      border-right: none;
+    }
+
+    @media (max-width: 900px) {
+      padding: 28px 20px;
+      border-right: none;
+      border-bottom: 1px solid $border-structural;
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+
+  &__brand {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: $text-primary;
+    text-decoration: none;
+  }
+
+  &__note {
+    max-width: 34ch;
+    color: $text-secondary;
+  }
+
+  &__heading {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: $text-primary;
+    margin-bottom: 4px;
+  }
+
+  &__text {
+    color: $text-secondary;
+  }
+
+  &__link {
+    color: $text-primary;
+    text-decoration: none;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $accent-brass;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accent-brass;
+      outline-offset: 3px;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 32px;
+    border-left: 1px solid $border-structural;
+    border-right: 1px solid $border-structural;
+    font-size: 0.875rem;
+
+    @media (max-width: 640px) {
+      padding: 20px;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  &__policy {
+    color: $text-secondary;
+    text-decoration: none;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $text-primary;
+    }
+  }
+}

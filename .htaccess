@@ -1,0 +1,27 @@
+# Базовые заголовки безопасности
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+</IfModule>
+
+# Запрет листинга директорий
+Options -Indexes
+
+# Закрываем доступ к скрытым директориям (.git, .osp), database и scss
+<IfModule mod_alias.c>
+  RedirectMatch 403 (?i)^/(\.|database/|assets/scss/)
+</IfModule>
+
+# Закрываем прямой доступ к конфигам, архивам, SQL-файлам и служебным файлам
+<FilesMatch "(^\.|^(config|config\.example|db)\.php$|^package(-lock)?\.json$|^composer\.(json|lock)$|^LICENSE$|\.(sql|md|zip|rar|7z|tar|gz|bak|log|ini|pptx|scss)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

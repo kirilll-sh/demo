@@ -1,0 +1,298 @@
+@use 'variables' as *;
+
+.projects-section {
+  padding: 88px 0;
+  border-bottom: 1px solid $border-structural;
+
+  @media (max-width: 768px) {
+    padding: 64px 0;
+  }
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 36px;
+
+    @media (max-width: 900px) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $accent-brass;
+    margin-bottom: 10px;
+  }
+
+  &__title {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: $text-primary;
+  }
+
+  &__subtitle {
+    max-width: 44ch;
+    font-size: 0.9375rem;
+    color: $text-secondary;
+  }
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid $border-structural;
+  border-left: 1px solid $border-structural;
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background-color: $bg-surface;
+  border-right: 1px solid $border-structural;
+  border-bottom: 1px solid $border-structural;
+
+  &__media {
+    position: relative;
+    height: 220px;
+    background-color: $bg-canvas;
+    border-bottom: 1px solid $border-structural;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__days {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    background-color: rgba(14, 15, 17, 0.88);
+    border: 1px solid $border-structural;
+    border-radius: $radius-sharp;
+    font-size: 0.75rem;
+    color: $accent-brass;
+  }
+
+  &__body {
+    flex: 1;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__title {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: $text-primary;
+    margin-bottom: 8px;
+  }
+
+  &__subtitle {
+    font-size: 0.875rem;
+    color: $text-secondary;
+    margin-bottom: 24px;
+  }
+
+  &__footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid $border-structural;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  &__price {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__btn {
+    padding: 10px 16px;
+    font-size: 0.875rem;
+  }
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.72);
+  }
+
+  &__dialog {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background-color: $bg-surface;
+    border: 1px solid $border-structural;
+    border-radius: $radius-sharp;
+  }
+
+  &__head {
+    padding: 20px 24px;
+    border-bottom: 1px solid $border-structural;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__close {
+    background: transparent;
+    border: 1px solid $border-structural;
+    border-radius: $radius-sharp;
+    color: $text-secondary;
+    width: 32px;
+    height: 32px;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      color: $text-primary;
+      border-color: $text-secondary;
+    }
+  }
+
+  &__body {
+    padding: 24px;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: $text-secondary;
+    white-space: pre-line;
+
+    &--form {
+      white-space: normal;
+    }
+  }
+}
+
+.callback-form {
+  &__lead {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: $text-secondary;
+    margin-bottom: 20px;
+  }
+
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__textarea {
+    resize: vertical;
+    min-height: 82px;
+  }
+
+  &__submit {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  &__success {
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__success-title {
+    margin: 14px 0 8px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: $text-primary;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .hero,
+  .facts-strip,
+  .projects-section,
+  .quiz-section__head,
+  .quiz-box__top,
+  .quiz-box__track,
+  .quiz-box__controls,
+  .quiz-box__success-actions,
+  .quiz-summary__tip,
+  .quiz-summary__share,
+  .quiz-mobile-bar,
+  .site-footer__bottom,
+  .modal {
+    display: none !important;
+  }
+
+  .site-header,
+  .quiz-section,
+  .site-footer {
+    padding: 12px 0 !important;
+    border-color: #cccccc !important;
+  }
+
+  .quiz-layout {
+    display: block !important;
+    background: #ffffff !important;
+    border: 1px solid #cccccc !important;
+  }
+
+  .quiz-box,
+  .quiz-summary,
+  .quiz-box__receipt {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-color: #cccccc !important;
+  }
+
+  .quiz-box__question,
+  .quiz-summary__title,
+  .quiz-summary__price,
+  .quiz-summary__row dd,
+  .site-header__brand,
+  .site-header__contacts a {
+    color: #111111 !important;
+  }
+}

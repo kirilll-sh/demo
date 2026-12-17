@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Кухни на заказ в Ижевске | Монолит Кухни</title>
+    <meta name="description"
+        content="Кухни на заказ в Ижевске. Подберите материалы, посмотрите план кухни и рассчитайте стоимость без номера телефона." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Монолит Кухни | Расчёт стоимости кухни" />
+    <meta property="og:description"
+        content="Соберите свою кухню по размерам стен. Выберите фасады, столешницу и фурнитуру." />
+    <meta property="og:image" content="assets/img/hero-kitchen.jpg" />
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+    <link rel="preload" href="assets/fonts/tenor-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/ibm-plex-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261217r2" />
+    <link rel="stylesheet" href="assets/css/studio.css?v=1" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a href="#" class="site-header__brand" data-setting="brand_name">Монолит Кухни</a>
+            <div class="site-header__contacts">
+                <span data-setting="work_hours">Ежедневно с 9:00 до 21:00</span>
+                <a href="tel:+73412000000" class="tabular" data-setting="phone_display" data-phone-link>+7 (3412)
+                    00-00-00</a>
+                <button type="button" class="btn btn--outline site-header__callback"
+                    data-open-callback>Связаться</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero__grid">
+                    <div class="hero__content">
+                        <h1 class="hero__title" data-setting="hero_title">Кухни на заказ в Ижевске</h1>
+                        <p class="hero__lead" data-setting="hero_lead">Укажите длину стен и выберите материалы. Сразу увидите план кухни и примерную стоимость. Телефон для расчёта не нужен.</p>
+                        <div class="hero__actions">
+                            <a href="#quiz" class="btn btn--primary" data-setting="hero_btn_text">Рассчитать кухню</a>
+                            <button type="button" class="btn btn--outline" data-open-callback>
+                                Связаться напрямую</button>
+                        </div>
+                    </div>
+                    <div class="hero__media">
+                        <img src="assets/img/hero-kitchen.jpg" data-setting-src="hero_image" width="960" height="640"
+                            fetchpriority="high" alt="Аксонометрия угловой кухни с островом" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="availability" class="container" role="status">Загружаем цены…</div>
+        <section hidden class="facts-strip" aria-label="Условия работы">
+            <div class="container">
+                <div class="facts-strip__grid" id="factsGrid">
+                    <div class="facts-strip__item">
+                        <span class="facts-strip__value tabular">21 рабочий день</span>
+                        <span class="facts-strip__desc">Точный срок изготовления с неустойкой в договоре</span>
+                    </div>
+                    <div class="facts-strip__item">
+                        <span class="facts-strip__value tabular">Гарантия 5 лет</span>
+                        <span class="facts-strip__desc">На корпуса, фасады и фурнитуру Blum / Hettich</span>
+                    </div>
+                    <div class="facts-strip__item">
+                        <span class="facts-strip__value tabular">Замер 0 ₽</span>
+                        <span class="facts-strip__desc">Инженер привезет образцы фасадов и столешниц</span>
+                    </div>
+                    <div class="facts-strip__item">
+                        <span class="facts-strip__value tabular">Рассрочка 0%</span>
+                        <span class="facts-strip__desc">Оплата частями без переплаты банку на 6 месяцев</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="projects" hidden class="projects-section" aria-label="Варианты планировки">
+            <div class="container">
+                <div class="projects-section__head">
+                    <div>
+                        <span class="projects-section__eyebrow">Варианты планировки</span>
+                        <h2 class="projects-section__title">Кухни и цены</h2>
+                    </div>
+                    <p class="projects-section__subtitle">
+                        В каждом примере можно изменить размеры и отделку. Стоимость рассчитана по текущему прайсу.
+</p>
+                </div>
+                <div class="projects-grid" id="projectsGrid"></div>
+            </div>
+        </section>
+        <section id="quiz" hidden class="quiz-section">
+            <div class="container">
+                <div class="quiz-section__head">
+                    <div>
+                        <span class="quiz-section__eyebrow">По вашим размерам</span>
+                        <h2 class="quiz-section__title">Соберите свою кухню</h2>
+                    </div>
+                    <p class="quiz-section__subtitle">
+                        Начните с формы кухни. К любому шагу можно вернуться, нажав на его название.
+</p>
+                </div>
+
+                <div class="quiz-layout">
+                    <form class="quiz-box" id="kitchenQuiz" novalidate>
+                        <input type="text" name="website" class="sr-only" tabindex="-1" autocomplete="off"
+                            aria-hidden="true" />
+                        <div class="quiz-box__top">
+                            <div class="quiz-box__steps-nav" id="quizStepDots" aria-label="Навигация по шагам">
+                                <button type="button" class="quiz-box__step-pill is-active" data-step-target="1">1.
+                                    Форма</button>
+                                <button type="button" class="quiz-box__step-pill" data-step-target="2">2.
+                                    Размеры</button>
+                                <button type="button" class="quiz-box__step-pill" data-step-target="3">3.
+                                    Материалы</button>
+                                <button type="button" class="quiz-box__step-pill" data-step-target="4">4.
+                                    Фурнитура</button>
+                                <button type="button" class="quiz-box__step-pill" data-step-target="5">5. Опции</button>
+                                <button type="button" class="quiz-box__step-pill" data-step-target="6">6.
+                                    Расчёт</button>
+                            </div>
+                            <span class="quiz-box__counter tabular" id="quizCounter">Шаг 1 из 6</span>
+                        </div>
+
+                        <div class="quiz-box__track" role="progressbar" aria-valuenow="17" aria-valuemin="0"
+                            aria-valuemax="100" id="quizTrack">
+                            <div class="quiz-box__fill" id="quizProgress"></div>
+                        </div>
+
+                        <div class="quiz-box__body">
+                            <div class="quiz-box__step is-active" data-step="1">
+                                <h3 class="quiz-box__question">Как расположить шкафы?</h3>
+                                <div class="quiz-box__options">
+                                    <label class="quiz-box__option">
+                                        <input type="radio" name="layout" value="straight" checked />
+                                        <img src="assets/img/plan-straight.svg" alt="Прямая кухня" />
+                                        <div class="quiz-box__option-head">
+                                            <span class="quiz-box__option-title">Прямая</span>
+                                            <span class="quiz-box__badge">1 стена</span>
+                                        </div>
+                                        <span class="quiz-box__option-note">Все модули вдоль одной стены</span>
+                                    </label>
+                                    <label class="quiz-box__option">
+                                        <input type="radio" name="layout" value="corner" />
+                                        <img src="assets/img/plan-corner.svg" alt="Угловая кухня" />
+                                        <div class="quiz-box__option-head">
+                                            <span class="quiz-box__option-title">Угловая</span>
+                                            <span class="quiz-box__badge">2 стены</span>
+                                        </div>
+                                        <span class="quiz-box__option-note">Две смежные стены и угловой шкаф</span>
+                                    </label>
+                                    <label class="quiz-box__option">
+                                        <input type="radio" name="layout" value="u" />
+                                        <img src="assets/img/plan-u.svg" alt="П-образная кухня" />
+                                        <div class="quiz-box__option-head">
+                                            <span class="quiz-box__option-title">П-образная</span>
+                                            <span class="quiz-box__badge">3 стены</span>
+                                        </div>
+                                        <span class="quiz-box__option-note">Три стены и два угловых шкафа</span>
+                                    </label>
+                                    <label class="quiz-box__option">
+                                        <input type="radio" name="layout" value="island" />
+                                        <img src="assets/img/plan-island.svg" alt="Кухня с островом" />
+                                        <div class="quiz-box__option-head">
+                                            <span class="quiz-box__option-title">С островом</span>
+                                            <span class="quiz-box__badge">Линия + остров</span>
+                                        </div>
+                                        <span class="quiz-box__option-note">Отдельная рабочая поверхность напротив основной линии</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="quiz-box__step" data-step="2">
+                                <h3 class="quiz-box__question">Размеры стен и высота шкафов</h3>
+
+                                <div class="quiz-box__size-presets" aria-label="Типовые размеры">
+                                    <span class="quiz-box__presets-label">Быстрый выбор:</span>
+                                    <button type="button" class="quiz-box__preset-btn"
+                                        data-size-preset="compact">Компактная</button>
+                                    <button type="button" class="quiz-box__preset-btn"
+                                        data-size-preset="standard">Стандарт</button>
+                                    <button type="button" class="quiz-box__preset-btn"
+                                        data-size-preset="large">Просторная</button>
+                                </div>
+
+                                <div class="quiz-box__sliders">
+                                    <div class="quiz-box__range-wrap" data-wall-group="A">
+                                        <div class="quiz-box__range-top">
+                                            <span class="quiz-box__range-label" id="wallALabel">Основная стена
+                                                (A)</span>
+                                            <div class="quiz-box__stepper">
+                                                <button type="button" class="quiz-box__step-btn" data-range-step="wallA"
+                                                    data-dir="-1" aria-label="Уменьшить стену A">−</button>
+                                                <span class="quiz-box__range-value tabular" id="wallAOutput">3.4
+                                                    м</span>
+                                                <button type="button" class="quiz-box__step-btn" data-range-step="wallA"
+                                                    data-dir="1" aria-label="Увеличить стену A">+</button>
+                                            </div>
+                                        </div>
+                                        <input type="range" class="quiz-box__range" id="wallARange" name="wallA"
+                                            min="1.8" max="6.0" step="0.2" value="3.4" />
+                                        <div class="quiz-box__range-scale tabular">
+                                            <span>1.8 м</span>
+                                            <span>3.9 м</span>
+                                            <span>6.0 м</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="quiz-box__range-wrap" data-wall-group="B" hidden>
+                                        <div class="quiz-box__range-top">
+                                            <span class="quiz-box__range-label">Примыкающая стена (B)</span>
+                                            <div class="quiz-box__stepper">
+                                                <button type="button" class="quiz-box__step-btn" data-range-step="wallB"
+                                                    data-dir="-1" aria-label="Уменьшить стену B">−</button>
+                                                <span class="quiz-box__range-value tabular" id="wallBOutput">2.2
+                                                    м</span>
+                                                <button type="button" class="quiz-box__step-btn" data-range-step="wallB"
+                                                    data-dir="1" aria-label="Увеличить стену B">+</button>
+                                            </div>
+                                        </div>
+                                        <input type="range" class="quiz-box__range" id="wallBRange" name="wallB"
+                                            min="1.2" max="4.5" step="0.2" value="2.2" />
+                                        <div class="quiz-box__range-scale tabular">
+                                            <span>1.2 м</span>
+                                            <span>2.8 м</span>
+                                            <span>4.5 м</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="quiz-box__range-wrap" data-wall-group="C" hidden>
+                                        <div class="quiz-box__range-top">
+                                            <span class="quiz-box__range-label">Третья стена (C)</span>
+                                            <div class="quiz-box__stepper">
+                                                <button type="button" class="quiz-box__step-btn" data-range-step="wallC"
+                                                    data-dir="-1" aria-label="Уменьшить стену C">−</button>
+                                                <span class="quiz-box__range-value tabular" id="wallCOutput">2.0
+                                                    м</span>
+                                                <button type="button" class="quiz-box__step-btn" data-range-step="wallC"
+                                                    data-dir="1" aria-label="Увеличить стену C">+</button>
+                                            </div>
+                                        </div>
+                                        <input type="range" class="quiz-box__range" id="wallCRange" name="wallC"
+                                            min="1.2" max="4.5" step="0.2" value="2.0" />
+                                        <div class="quiz-box__range-scale tabular">
+                                            <span>1.2 м</span>
+                                            <span>2.8 м</span>
+                                            <span>4.5 м</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="quiz-box__range-wrap" data-wall-group="island" hidden>
+                                        <div class="quiz-box__range-top">
+                                            <span class="quiz-box__range-label">Длина кухонного острова</span>
+                                            <div class="quiz-box__stepper">
+                                                <button type="button" class="quiz-box__step-btn"
+                                                    data-range-step="islandLen" data-dir="-1"
+                                                    aria-label="Уменьшить остров">−</button>
+                                                <span class="quiz-box__range-value tabular" id="islandOutput">1.8
+                                                    м</span>
+                                                <button type="button" class="quiz-box__step-btn"
+                                                    data-range-step="islandLen" data-dir="1"
+                                                    aria-label="Увеличить остров">+</button>
+                                            </div>
+                                        </div>
+                                        <input type="range" class="quiz-box__range" id="islandRange" name="islandLen"
+                                            min="1.2" max="3.0" step="0.2" value="1.8" />
+                                        <div class="quiz-box__range-scale tabular">
+                                            <span>1.2 м</span>
+                                            <span>2.1 м</span>
+                                            <span>3.0 м</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="quiz-box__subgroup">
+                                    <span class="quiz-box__sublabel">Высота верхних шкафов</span>
+                                    <div class="quiz-box__options">
+                                        <label class="quiz-box__option">
+                                            <input type="radio" name="height" value="standard" checked />
+                                            <div class="quiz-box__option-head">
+                                                <span class="quiz-box__option-title">Стандарт 720 мм</span>
+                                                <span class="quiz-box__badge">База</span>
+                                            </div>
+                                            <span class="quiz-box__option-note">Общая высота кухни 2 150 мм</span>
+                                        </label>
+                                        <label class="quiz-box__option">
+                                            <input type="radio" name="height" value="ceiling" />
+                                            <div class="quiz-box__option-head">
+                                                <span class="quiz-box__option-title">В потолок с антресолями</span>
+                                                <span class="quiz-box__badge quiz-box__badge--accent">+18%</span>
+                                            </div>
+                                            <span class="quiz-box__option-note">До 2 700 мм, с верхним рядом для сезонной посуды</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quiz-box__step" data-step="3">
+                                <h3 class="quiz-box__question">Подберите материалы фасадов и столешницы</h3>
+
+                                <div class="quiz-box__subgroup">
+                                    <span class="quiz-box__sublabel">Материал фасадов</span>
+                                    <div class="quiz-box__options">
+                                        <label class="quiz-box__option">
+                                            <input type="radio" name="facade" value="mdf" checked />
+                                            <div class="quiz-box__option-head">
+                                                <span class="quiz-box__option-title">МДФ эмаль</span>
+                                                <span class="quiz-box__badge">База</span>
+                                            </div>
+                                            <span class="quiz-box__option-note">Окрашенные фасады без видимой кромки</span>
+                                        </label>
+                                        <label class="quiz-box__option">
+                                            <input type="radio" name="facade" value="fenix" />
+                                            <div class="quiz-box__option-head">
+                                                <span class="quiz-box__option-title">Пластик Fenix / HPL</span>
+                                                <span class="quiz-box__badge quiz-box__badge--accent">+14%</span>
+                                            </div>
+                                            <span class="quiz-box__option-note">Матовая поверхность с мягкой фактурой</span>
+                                        </label>
+                                        <label class="quiz-box__option">
+                                            <input type="radio" name="facade" value="veneer" />
+                                            <div class="quiz-box__option-head">
+                                                <span class="quiz-box__option-title">Шпон / массив дуба</span>
+                                                <span class="quiz-box__badge quiz-box__badge--accent">+28%</span>
+                                            </div>
+                                            <span class="quiz-box__option-note">Рисунок дуба под матовым маслом</span>
+                                        </label>
+                                        <label class="quiz-box__option">
+                                            <input type="radio" name="facade" value="consult" />
+                                            <div class="quiz-box__option-head">
+                                                <span class="quiz-box__option-title">Помогите выбрать</span>
+                                                <span class="quiz-box__badge">2 сметы</span>
+                                            </div>
+                                            <span class="quiz-box__option-note">Сравним два материала под ваш бюджет</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="quiz-box__subgroup">
+                                    <span class="quiz-box__sublabel">Столешница</span>
+                                    <div class="quiz-box__options">
+                                        <label class="quiz-box__option">
+                                            <input type="radio" name="countertop" value="hpl" checked />
+                                            <div class="quiz-box__option-head">
+                                                <span class="quiz-box__option-title">Влагостойкий HPL 38 мм</span>
+                                                <span class="quiz-box__badge">База</span>
+                                            </div>
+                                            <span class="quiz-box__option-note">Стык в углу без алюминиевой планки</span>
+                                        </label>
+                                        <label class="quiz-box__option">
+                                            <input type="radio" name="countertop" value="compact" />
+                                            <div class="quiz-box__option-head">
+                                                <span class="quiz-box__option-title">Компакт-плита 12 мм</span>
+                                                <span class="quiz-box__badge quiz-box__badge--accent">+16%</span>
+                                            </div>
+                                            <span class="quiz-box__option-note">Тонкая плита с открытым торцом</span>
+                                        </label>
+                                        <label class="quiz-box__option">
+                                            <input type="radio" name="countertop" value="acrylic" />
+                                            <div class="quiz-box__option-head">
+                                                <span class="quiz-box__option-title">Акриловый камень</span>
+                                                <span class="quiz-box__badge quiz-box__badge--accent">+26%</span>
+                                            </div>
+                                            <span class="quiz-box__option-note">Можно объединить мойку и столешницу без видимого шва</span>
+                                        </label>
+                                        <label class="quiz-box__option">
+                                            <input type="radio" name="countertop" value="quartz" />
+                                            <div class="quiz-box__option-head">
+                                                <span class="quiz-box__option-title">Кварцевый агломерат</span>
+                                                <span class="quiz-box__badge quiz-box__badge--accent">+42%</span>
+                                            </div>
+                                            <span class="quiz-box__option-note">Каменная поверхность с мелким рисунком</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quiz-box__step" data-step="4">
+                                <h3 class="quiz-box__question">Как будут открываться шкафы?</h3>
+                                <div class="quiz-box__options quiz-box__options--stack">
+                                    <label class="quiz-box__option">
+                                        <input type="radio" name="hardware" value="standard" checked />
+                                        <div class="quiz-box__option-head">
+                                            <span class="quiz-box__option-title">Базовая с доводчиками (GTV /
+                                                Boyard)</span>
+                                            <span class="quiz-box__badge">База</span>
+                                        </div>
+                                        <span class="quiz-box__option-note">Петли и направляющие с плавным закрыванием</span>
+                                    </label>
+                                    <label class="quiz-box__option">
+                                        <input type="radio" name="hardware" value="blum" />
+                                        <div class="quiz-box__option-head">
+                                            <span class="quiz-box__option-title">Blum / Hettich (Австрия /
+                                                Германия)</span>
+                                            <div class="quiz-box__badges">
+                                                <span class="quiz-box__badge quiz-box__badge--popular">Выбор
+                                                    клиентов</span>
+                                                <span class="quiz-box__badge quiz-box__badge--accent">+15%</span>
+                                            </div>
+                                        </div>
+                                        <span class="quiz-box__option-note">Полное выдвижение ящиков и подъёмные фасады</span>
+                                    </label>
+                                    <label class="quiz-box__option">
+                                        <input type="radio" name="hardware" value="gola" />
+                                        <div class="quiz-box__option-head">
+                                            <span class="quiz-box__option-title">Интегрированный профиль Gola +
+                                                Blum</span>
+                                            <span class="quiz-box__badge quiz-box__badge--accent">+22%</span>
+                                        </div>
+                                        <span class="quiz-box__option-note">Ручки заменяет профиль вдоль фасада</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="quiz-box__step" data-step="5">
+                                <h3 class="quiz-box__question">Дополнительное оснащение и сроки установки</h3>
+
+                                <div class="quiz-box__subgroup">
+                                    <span class="quiz-box__sublabel">Отметьте нужные модули (необязательно)</span>
+                                    <div class="quiz-box__options">
+                                        <label class="quiz-box__option">
+                                            <input type="checkbox" name="extras" value="led" />
+                                            <div class="quiz-box__option-head">
+                                                <span class="quiz-box__option-title">Врезная LED-подсветка</span>
+                                                <span class="quiz-box__badge tabular">+14 000 ₽</span>
+                                            </div>
+                                            <span class="quiz-box__option-note">Лента под верхними шкафами с регулировкой яркости</span>
+                                        </label>
+                                        <label class="quiz-box__option">
+                                            <input type="checkbox" name="extras" value="tall" />
+                                            <div class="quiz-box__option-head">
+                                                <span class="quiz-box__option-title">Колонна под духовой шкаф и
+                                                    СВЧ</span>
+                                                <span class="quiz-box__badge tabular">+28 000 ₽</span>
+                                            </div>
+                                            <span class="quiz-box__option-note">Духовка на уровне груди и два ящика под ней</span>
+                                        </label>
+                                        <label class="quiz-box__option" data-extra-corner hidden>
+                                            <input type="checkbox" name="extras" value="cornerMech" />
+                                            <div class="quiz-box__option-head">
+                                                <span class="quiz-box__option-title">Выдвижной «волшебный уголок»</span>
+                                                <span class="quiz-box__badge tabular">+24 000 ₽</span>
+                                            </div>
+                                            <span class="quiz-box__option-note">Полки выдвигаются из глубины угловой тумбы</span>
+                                        </label>
+                                        <label class="quiz-box__option">
+                                            <input type="checkbox" name="extras" value="appliances" />
+                                            <div class="quiz-box__option-head">
+                                                <span class="quiz-box__option-title">Установка и подключение
+                                                    техники</span>
+                                                <span class="quiz-box__badge tabular">+12 000 ₽</span>
+                                            </div>
+                                            <span class="quiz-box__option-note">Монтаж мойки, варочной панели, вытяжки и посудомойки</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="quiz-box__subgroup">
+                                    <span class="quiz-box__sublabel">Когда планируете установку?</span>
+                                    <div class="quiz-box__channels" role="radiogroup" aria-label="Сроки установки">
+                                        <label class="quiz-box__channel">
+                                            <input type="radio" name="timeline" value="soon" checked />
+                                            <span>В ближайший месяц</span>
+                                        </label>
+                                        <label class="quiz-box__channel">
+                                            <input type="radio" name="timeline" value="rough" />
+                                            <span>Через 1-3 месяца, сейчас идёт ремонт</span>
+                                        </label>
+                                        <label class="quiz-box__channel">
+                                            <input type="radio" name="timeline" value="estimate" />
+                                            <span>Пока прицениваюсь</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quiz-box__step" data-step="6">
+                                <h3 class="quiz-box__question">Как с вами связаться?</h3>
+                                <p class="quiz-box__step-lead">
+                                    Оставьте номер. В рабочее время мы уточним детали проекта и подготовим смету.
+</p>
+
+                                <span class="quiz-box__sublabel">Удобный способ связи</span>
+                                <div class="quiz-box__channels" role="radiogroup" aria-label="Способ связи">
+                                    <label class="quiz-box__channel">
+                                        <input type="radio" name="channel" value="Telegram" checked />
+                                        <span>Telegram</span>
+                                    </label>
+                                    <label class="quiz-box__channel">
+                                        <input type="radio" name="channel" value="MAX" />
+                                        <span>MAX</span>
+                                    </label>
+                                    <label class="quiz-box__channel">
+                                        <input type="radio" name="channel" value="Звонок" />
+                                        <span>Позвонить</span>
+                                    </label>
+                                </div>
+
+                                <div class="quiz-box__contact-row">
+                                    <input type="text" class="quiz-box__input" id="quizName" name="name"
+                                        placeholder="Ваше имя (необязательно)" autocomplete="given-name" />
+                                    <input type="tel" class="quiz-box__input tabular" id="quizPhone" name="phone"
+                                        placeholder="+7 (999) 000-00-00" autocomplete="tel" required />
+                                </div>
+                                <p class="quiz-box__error" id="quizError" role="alert" aria-live="polite"></p>
+                                <p class="quiz-box__consent">
+                                    Нажимая «Получить расчёт», вы соглашаетесь с
+                                    <a href="#privacy" class="quiz-box__consent-link" data-open-privacy>обработкой
+                                        персональных данных</a>.
+                                </p>
+                            </div>
+
+                            <div class="quiz-box__success" id="quizSuccess" hidden>
+                                <span class="quiz-box__badge quiz-box__badge--accent tabular"
+                                    id="quizOrderNumber">Спецификация
+                                    №МК-4820</span>
+                                <h3 class="quiz-box__question">Заявку получили</h3>
+                                <p class="quiz-box__success-text" id="quizSummary"></p>
+
+                                <div class="quiz-box__receipt" id="quizFinalSpec"></div>
+
+                                <div class="quiz-box__success-actions">
+                                    <button type="button" class="btn btn--primary" id="quizCopyBtn">Скопировать
+                                        смету</button>
+                                    <button type="button" class="btn btn--outline" id="quizPrintBtn">Распечатать /
+                                        PDF</button>
+                                    <button type="button" class="btn btn--outline" id="quizReset">Новый расчёт</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-box__controls" id="quizControls">
+                            <button type="button" class="btn btn--outline" id="quizPrev" disabled>Назад</button>
+                            <button type="button" class="btn btn--primary" id="quizNext">Далее</button>
+                        </div>
+                    </form>
+
+                    <aside class="quiz-summary" id="quizSummaryPanel" aria-label="Предварительная спецификация">
+                        <div class="quiz-summary__sticky">
+                            <div class="quiz-summary__head">
+                                <span class="quiz-summary__title">Состав кухни</span>
+                                <span class="quiz-summary__live">Предварительно</span>
+                            </div>
+
+                            <div class="quiz-summary__blueprint">
+                                <svg id="quizBlueprint" viewBox="0 0 320 156" width="100%" height="156" role="img"
+                                    aria-label="Схема выбранной планировки кухни"></svg>
+                            </div>
+
+                            <dl class="quiz-summary__list" id="quizSpecList">
+                                <div class="quiz-summary__row" data-goto-step="1" tabindex="0" role="button">
+                                    <dt>Планировка</dt>
+                                    <dd id="specLayout">Прямая</dd>
+                                </div>
+                                <div class="quiz-summary__row" data-goto-step="2" tabindex="0" role="button">
+                                    <dt>Габариты</dt>
+                                    <dd class="tabular" id="specSize">3.4 м · Стандарт</dd>
+                                </div>
+                                <div class="quiz-summary__row" data-goto-step="3" tabindex="0" role="button">
+                                    <dt>Фасады</dt>
+                                    <dd id="specFacade">МДФ эмаль</dd>
+                                </div>
+                                <div class="quiz-summary__row" data-goto-step="3" tabindex="0" role="button">
+                                    <dt>Столешница</dt>
+                                    <dd id="specCountertop">Пластик HPL 38 мм</dd>
+                                </div>
+                                <div class="quiz-summary__row" data-goto-step="4" tabindex="0" role="button">
+                                    <dt>Фурнитура</dt>
+                                    <dd id="specHardware">Базовая с доводчиками</dd>
+                                </div>
+                                <div class="quiz-summary__row" data-goto-step="5" tabindex="0" role="button">
+                                    <dt>Опции</dt>
+                                    <dd id="specExtras">Без доп. модулей</dd>
+                                </div>
+                            </dl>
+
+                            <div class="quiz-summary__tip">
+                                <span class="quiz-summary__tip-label">На заметку</span>
+                                <p class="quiz-summary__tip-text" id="quizTipText">
+                                    В стоимость уже включены влагостойкие корпуса Egger 16 мм, дно из ХДФ в паз и сборка
+                                    на производстве перед отгрузкой.
+                                </p>
+                            </div>
+
+                            <div class="quiz-summary__total">
+                                <span class="quiz-summary__total-label">Примерная стоимость</span>
+                                <div class="quiz-summary__price tabular" id="quizPriceRange">140 000 - 160 000 ₽</div>
+                                <div class="quiz-summary__installment tabular" id="quizInstallment">
+                                    Рассрочка 0%: от 23 333 ₽ / мес на 6 мес.
+                                </div>
+
+                                <details class="quiz-summary__breakdown">
+                                    <summary class="quiz-summary__breakdown-toggle">Из чего складывается цена</summary>
+                                    <div class="quiz-summary__breakdown-list tabular">
+                                        <div><span>База по погонажу</span><strong id="bdBase">149 600 ₽</strong></div>
+                                        <div><span>Материалы и фурнитура</span><strong id="bdMaterials">База</strong>
+                                        </div>
+                                        <div><span>Доп. опции</span><strong id="bdExtras">0 ₽</strong></div>
+                                    </div>
+                                </details>
+
+                                <button type="button" class="quiz-summary__share" id="quizShareBtn">
+                                    Скопировать ссылку на проект
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+
+                <div hidden class="quiz-mobile-bar" id="quizMobileBar">
+                    <div class="quiz-mobile-bar__info">
+                        <span class="quiz-mobile-bar__label">Ориентировочно</span>
+                        <strong class="quiz-mobile-bar__price tabular" id="quizMobilePrice">140 000 - 160 000 ₽</strong>
+                    </div>
+                    <a href="#quizSummaryPanel" class="btn btn--outline quiz-mobile-bar__btn">Смета и чертеж ↓</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__grid">
+                <div class="site-footer__col">
+                    <a href="#" class="site-footer__brand" data-setting="brand_name">Монолит Кухни</a>
+                    <p class="site-footer__note" data-setting="footer_note">
+                        Проектирование и изготовление кухонь по индивидуальным размерам. Собственное производство.
+                    </p>
+                </div>
+
+                <div class="site-footer__col">
+                    <p class="site-footer__heading">Производство и шоурум</p>
+                    <p class="site-footer__text" data-setting="address">Ижевск, ул. Складочная, 1</p>
+                    <p class="site-footer__text" data-setting="work_hours">Ежедневно с 9:00 до 21:00</p>
+                </div>
+
+                <div class="site-footer__col">
+                    <p class="site-footer__heading">Связь с инженером</p>
+                    <a href="tel:+73412000000" class="site-footer__link tabular" data-setting="phone_display"
+                        data-phone-link>+7 (3412) 00-00-00</a>
+                    <a href="mailto:order@monolit-kitchen.ru" class="site-footer__link" data-setting="email"
+                        data-email-link>order@monolit-kitchen.ru</a>
+                </div>
+            </div>
+
+            <div class="site-footer__bottom">
+                <span class="site-footer__legal tabular" data-setting="copyright_text">© 2026 Монолит Кухни</span>
+                <a href="#privacy" class="site-footer__policy" data-open-privacy>Политика конфиденциальности</a>
+            </div>
+        </div>
+    </footer>
+    <div class="modal" id="callbackModal" role="dialog" aria-modal="true" aria-labelledby="callbackTitle" hidden>
+        <div class="modal__backdrop" data-close-modal></div>
+        <div class="modal__dialog">
+            <div class="modal__head">
+                <h2 class="modal__title" id="callbackTitle">Связаться напрямую</h2>
+                <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">×</button>
+            </div>
+            <div class="modal__body modal__body--form">
+                <form id="callbackForm" novalidate>
+                    <input type="text" name="website" class="sr-only" tabindex="-1" autocomplete="off"
+                        aria-hidden="true" />
+                    <p class="callback-form__lead">
+                        Оставьте номер телефона. Обсудим сроки и договоримся о замере.
+                    </p>
+
+                    <span class="quiz-box__sublabel">Как с вами связаться?</span>
+                    <div class="quiz-box__channels" role="radiogroup" aria-label="Способ связи">
+                        <label class="quiz-box__channel">
+                            <input type="radio" name="channel" value="Telegram" checked />
+                            <span>Telegram</span>
+                        </label>
+                        <label class="quiz-box__channel">
+                            <input type="radio" name="channel" value="MAX" />
+                            <span>MAX</span>
+                        </label>
+                        <label class="quiz-box__channel">
+                            <input type="radio" name="channel" value="Звонок" />
+                            <span>Позвонить</span>
+                        </label>
+                    </div>
+
+                    <div class="callback-form__fields">
+                        <input type="text" class="quiz-box__input" id="cbName" name="name"
+                            placeholder="Ваше имя (необязательно)" autocomplete="given-name" />
+                        <input type="tel" class="quiz-box__input tabular" id="cbPhone" name="phone"
+                            placeholder="+7 (999) 000-00-00" autocomplete="tel" required />
+                        <textarea class="quiz-box__input callback-form__textarea" id="cbComment" name="comment" rows="3"
+                            placeholder="Комментарий (необязательно): например, есть свой проект или нужен замер"></textarea>
+                    </div>
+
+                    <p class="quiz-box__error" id="cbError" role="alert" aria-live="polite"></p>
+                    <button type="submit" class="btn btn--primary callback-form__submit" id="cbSubmit">Отправить
+                        заявку</button>
+                    <p class="quiz-box__consent">
+                        Нажимая «Отправить заявку», вы соглашаетесь с
+                        <a href="#privacy" class="quiz-box__consent-link" data-open-privacy>обработкой персональных
+                            данных</a>.
+                    </p>
+                </form>
+
+                <div class="callback-form__success" id="cbSuccess" hidden>
+                    <span class="quiz-box__badge quiz-box__badge--accent tabular" id="cbOrderCode">Заявка принята</span>
+                    <h3 class="callback-form__success-title">Заявку получили</h3>
+                    <p class="callback-form__lead" id="cbSuccessText"></p>
+                    <button type="button" class="btn btn--outline" data-close-modal>Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" hidden>
+        <div class="modal__backdrop" data-close-modal></div>
+        <div class="modal__dialog">
+            <div class="modal__head">
+                <h2 class="modal__title" id="privacyTitle">Политика конфиденциальности</h2>
+                <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">×</button>
+            </div>
+            <div class="modal__body" data-setting="privacy_policy">
+                Настоящая Политика конфиденциальности определяет порядок обработки и защиты персональных данных
+                пользователей сайта.
+            </div>
+        </div>
+    </div>
+
+    <script src="js/quiz.js?v=20261217r2" defer></script>
+    <script src="js/site.js?v=20261217r2" defer></script>
+</body>
+
+
+</html>
